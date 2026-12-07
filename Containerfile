@@ -30,8 +30,11 @@ RUN wget -q https://sjtodd.github.io/ling110/srilm-1.7.3.tar.gz && \
     make MAKE_PIC=yes World && \
     make cleanest
 
-RUN pip install gensim \
-    scikit-learn \
+RUN mamba install -y gensim &&\
+    mamba clean -afy &&\
+    /usr/local/bin/fix-permissions "${CONDA_DIR}" || true
+
+RUN pip install scikit-learn \
     pytest \
     PTable \
     nltk \
